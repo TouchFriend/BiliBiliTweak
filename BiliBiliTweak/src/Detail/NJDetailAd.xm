@@ -240,6 +240,16 @@
 
 %end
 
+// iPad的推荐列表广告
+%hook BAPIAdV1SourceContentDto
+
+- (id)initWithData:(id)data extensionRegistry:(id)registry error:(id *)error {
+    BAPIAdV1SourceContentDto *dto = %orig(nil, registry, error);
+    return dto;
+}
+
+%end
+
 /****************************** 简介标签 ************************************/
 
 /****************************** 评论标签 ************************************/
@@ -276,6 +286,24 @@
 %end
 
 /****************************** 提示 ************************************/
+
+
+// 视频全屏播放完毕-推荐列表的广告
+@interface BAPIAppViewuniteV1ViewEndPageReply : NSObject
+
+@property (retain, nonatomic) NSMutableArray *relatesArray;
+
+@end
+
+%hook BAPIAppViewuniteV1ViewEndPageReply
+
+- (id)initWithData:(id)data extensionRegistry:(id)registry error:(id *)error {
+    BAPIAppViewuniteV1ViewEndPageReply *reply = %orig;
+    reply.relatesArray = nil;
+    return reply;
+}
+
+%end
 
 %end
 

@@ -47,7 +47,6 @@
 				src/Home/Live/NJLiveDetailAd.xm,
 				src/Home/Rcmd/NJRcmdAd.xm,
 				src/Home/Tab/NJTabAd.xm,
-				src/Launch/NJLaunchAd.x,
 				src/Logger/NJLogger.xm,
 				src/Network/NJNetworkService.xm,
 				src/Search/NJSearchResultAd.xm,
@@ -76,7 +75,6 @@
 				src/Home/Live/NJLiveDetailAd.xm = sourcecode.cpp.objcpp;
 				src/Home/Rcmd/NJRcmdAd.xm = sourcecode.cpp.objcpp;
 				src/Home/Tab/NJTabAd.xm = sourcecode.cpp.objcpp;
-				src/Launch/NJLaunchAd.x = sourcecode.c.objc;
 				src/Logger/NJLogger.xm = sourcecode.cpp.objcpp;
 				src/Network/NJNetworkService.xm = sourcecode.cpp.objcpp;
 				src/Search/NJSearchResultAd.xm = sourcecode.cpp.objcpp;
