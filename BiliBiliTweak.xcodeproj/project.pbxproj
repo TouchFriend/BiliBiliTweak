@@ -42,6 +42,7 @@
 				src/Detail/NJDetailPlayerAd.xm,
 				src/Detail/PlaybackRate/NJDefaultPlaybackRate.xm,
 				src/Detail/PlaybackRate/NJPlaybackRate.xm,
+				src/Detail/VerticalMode/NJStoryAd.xm,
 				src/Dynamic/NJDynamicAd.xm,
 				src/Home/HotTopic/NJHotTopicAd.xm,
 				src/Home/Live/NJLiveDetailAd.xm,
@@ -70,6 +71,7 @@
 				src/Detail/NJDetailPlayerAd.xm = sourcecode.cpp.objcpp;
 				src/Detail/PlaybackRate/NJDefaultPlaybackRate.xm = sourcecode.cpp.objcpp;
 				src/Detail/PlaybackRate/NJPlaybackRate.xm = sourcecode.cpp.objcpp;
+				src/Detail/VerticalMode/NJStoryAd.xm = sourcecode.cpp.objcpp;
 				src/Dynamic/NJDynamicAd.xm = sourcecode.cpp.objcpp;
 				src/Home/HotTopic/NJHotTopicAd.xm = sourcecode.cpp.objcpp;
 				src/Home/Live/NJLiveDetailAd.xm = sourcecode.cpp.objcpp;
