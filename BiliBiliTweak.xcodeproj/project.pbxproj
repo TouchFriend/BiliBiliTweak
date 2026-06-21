@@ -306,7 +306,7 @@
 				MonkeyDevDevicePort = "";
 				MonkeyDevInstallOnAnyBuild = YES;
 				MonkeyDevInstallOnProfiling = YES;
-				MonkeyDevRootless = NO;
+				MonkeyDevRootless = YES;
 				MonkeyDevkillProcessOnInstall = SpringBoard;
 				OTHER_LDFLAGS = "$(inherited)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -358,7 +358,7 @@
 				MonkeyDevDevicePort = "";
 				MonkeyDevInstallOnAnyBuild = YES;
 				MonkeyDevInstallOnProfiling = YES;
-				MonkeyDevRootless = NO;
+				MonkeyDevRootless = YES;
 				MonkeyDevkillProcessOnInstall = SpringBoard;
 				OTHER_LDFLAGS = "$(inherited)";
 				PRODUCT_NAME = "$(TARGET_NAME)";

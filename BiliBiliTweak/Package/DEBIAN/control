@@ -3,8 +3,8 @@ Name: BilibiliTweak
 Version: 3.0.0
 Description: 去除哔哩哔哩广告插件
 Section: Tweaks
-Depends: firmware (>= 5.0), mobilesubstrate
-Conflicts: 
+Depends: mobilesubstrate (>= 0.9.5000)
+Conflicts:
 Replaces: 
 Priority: optional
 Author: TouchWorld
@@ -13,4 +13,4 @@ Homepage: https://github.com/TouchFriend/BiliBiliTweak
 Depiction:
 Maintainer: TouchWorld
 Icon: https://touchfriend.github.io/depictions/com.touchWorld.bilibiliTweak/icon.png
-Architecture: iphoneos-arm
+Architecture: iphoneos-arm64
