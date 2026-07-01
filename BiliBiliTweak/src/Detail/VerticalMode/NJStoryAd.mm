@@ -1,4 +1,4 @@
-#line 1 "/Users/touchworld/Documents/iOSDisassembler/hook/bilibili/BiliBiliTweak/BiliBiliTweak/src/Detail/VerticalMode/NJStoryAd.xm"
+#line 1 "/Users/touchworld/Documents/iOSDisassembler/hook/bilibili/BiliBiliMApp/BiliBiliMDDylib/Logos/Detail/VerticalMode/NJStoryAd.xm"
 
 
 #import <UIKit/UIKit.h>
@@ -30,7 +30,7 @@ __asm__(".linker_option \"-framework\", \"CydiaSubstrate\"");
 @class BAPIAppStoryV1BottomDiversionEntranceReply; 
 
 
-#line 6 "/Users/touchworld/Documents/iOSDisassembler/hook/bilibili/BiliBiliTweak/BiliBiliTweak/src/Detail/VerticalMode/NJStoryAd.xm"
+#line 6 "/Users/touchworld/Documents/iOSDisassembler/hook/bilibili/BiliBiliMApp/BiliBiliMDDylib/Logos/Detail/VerticalMode/NJStoryAd.xm"
 static BAPIAppStoryV1BottomDiversionEntranceReply* (*_logos_orig$App$BAPIAppStoryV1BottomDiversionEntranceReply$initWithData$extensionRegistry$error$)(_LOGOS_SELF_TYPE_INIT BAPIAppStoryV1BottomDiversionEntranceReply*, SEL, id, id, id *) _LOGOS_RETURN_RETAINED; static BAPIAppStoryV1BottomDiversionEntranceReply* _logos_method$App$BAPIAppStoryV1BottomDiversionEntranceReply$initWithData$extensionRegistry$error$(_LOGOS_SELF_TYPE_INIT BAPIAppStoryV1BottomDiversionEntranceReply*, SEL, id, id, id *) _LOGOS_RETURN_RETAINED; 
 
 
