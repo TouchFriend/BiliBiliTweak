@@ -1,5 +1,5 @@
 // HD设置页面
-
+/*
 #import <UIKit/UIKit.h>
 #import "NJCommonDefine.h"
 #import <objc/objc-runtime.h>
@@ -153,4 +153,4 @@
 }
 
 %end
-
+ */

@@ -14,6 +14,7 @@
 #import "NJSettingSwitchTableViewCell.h"
 #import "NJSettingArrowTableViewCell.h"
 #import "NJSettingSeparatorHeaderView.h"
+#import "NJSettingSectionViewModel.h"
 
 @interface NJSettingViewController () <
     UITableViewDelegate,
@@ -68,8 +69,13 @@
 
         _tableView.backgroundColor = UIColor.systemGroupedBackgroundColor;
         _tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
-
-        _tableView.tableFooterView = [UIView new];
+        
+        _tableView.estimatedSectionHeaderHeight = 0;
+        _tableView.estimatedSectionFooterHeight = 0;
+        _tableView.sectionHeaderHeight = CGFLOAT_MIN;
+        _tableView.sectionFooterHeight = CGFLOAT_MIN;
+        _tableView.tableHeaderView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 0, CGFLOAT_MIN)];
+        _tableView.tableFooterView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 0, CGFLOAT_MIN)];
     }
 
     return _tableView;
@@ -78,15 +84,17 @@
 #pragma mark - UITableViewDataSource
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 1;
+    return self.settingDatas.count;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return [[self injectDatas] count];
+    NJSettingSectionViewModel *setionVM = self.settingDatas[section];
+    return setionVM.cellViewModels.count;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    NJSettingSkullViewModel *viewModel = [self injectDatas][indexPath.row];
+    NJSettingSectionViewModel *setionVM = self.settingDatas[indexPath.section];
+    NJSettingSkullViewModel *viewModel = setionVM.cellViewModels[indexPath.row];
     NSString *reuseIdentifier = viewModel.cellId;
     NJSettingSkullTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:reuseIdentifier
                                     forIndexPath:indexPath];
@@ -100,7 +108,8 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
     
-    NJSettingSkullViewModel *viewModel = [self injectDatas][indexPath.row];
+    NJSettingSectionViewModel *setionVM = self.settingDatas[indexPath.section];
+    NJSettingSkullViewModel *viewModel = setionVM.cellViewModels[indexPath.row];
     [self.bizHandler handleBizWithViewModel:viewModel];
 }
 
@@ -119,9 +128,9 @@
 
 
 #pragma mark - Private
-// 注入的数据
-- (NSArray<NJSettingSkullViewModel *> *)injectDatas {
-    return self.bizHandler.injectDatas;
+// 设置数据
+- (NSArray<NJSettingSectionViewModel *> *)settingDatas {
+    return self.bizHandler.settingDatas;
 }
 
 // 注册cell

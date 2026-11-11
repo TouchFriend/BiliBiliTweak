@@ -13,18 +13,36 @@
 #import "NJCommonDefine.h"
 #import "NJSettingCache.h"
 #import "NJInlineSettingModel.h"
+#import "NJSettingSectionViewModel.h"
 
 @implementation NJSettingInjectDataProvider
 
 
-/// 要注入的数据
-- (NSArray<NJSettingSkullViewModel *> *)injectDatas {
+/// 设置数据
+- (NSArray<NJSettingSectionViewModel *> *)settingDatas {
+    NSMutableArray *datas = [NSMutableArray array];
+    [datas addObject:[self mainSwitchSection]];
+    [datas addObject:[self bottomBarSection]];
+    [datas addObject:[self otherSection]];
+    return [datas copy];
+}
+
+/// 总开关
+- (NJSettingSectionViewModel *)mainSwitchSection {
     NSMutableArray *datas = [NSMutableArray array];
     [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_MASTER_SWITCH_BIZ_ID
                                                            cellId:NJ_SWITCH_CELL_ID
                                                             title:@"总开关"
                                                                   on:NJ_MASTER_SWITCH_VALUE
                                                              saveKey:NJ_MASTER_SWITCH_KEY]];
+    NJSettingSectionViewModel *sectionVM = [[NJSettingSectionViewModel alloc] init];
+    sectionVM.cellViewModels = [datas copy];
+    return sectionVM;
+}
+
+/// 底部栏
+- (NJSettingSectionViewModel *)bottomBarSection {
+    NSMutableArray *datas = [NSMutableArray array];
     [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_DYNAMIC_BIZ_ID
                                                            cellId:NJ_SWITCH_CELL_ID
                                                             title:@"底部栏-关注"
@@ -37,6 +55,14 @@
                                                            cellId:NJ_SWITCH_CELL_ID
                                                             title:@"底部栏-会员购"
                                                                   on:NJ_MALL_VALUE saveKey:NJ_MALL_KEY]];
+    NJSettingSectionViewModel *sectionVM = [[NJSettingSectionViewModel alloc] init];
+    sectionVM.cellViewModels = [datas copy];
+    return sectionVM;
+}
+
+/// 其他
+- (NJSettingSectionViewModel *)otherSection {
+    NSMutableArray *datas = [NSMutableArray array];
     [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_UNUSED_SERVICE_BIZ_ID
                                                            cellId:NJ_SWITCH_CELL_ID
                                                             title:@"我的-不常用服务"
@@ -63,7 +89,9 @@
     [datas addObject:[[NJSettingSkullViewModel alloc] initWithBizId:NJ_OFFICIAL_WEBSITE_BIZ_ID
                                                              cellId:NJ_COMMON_CELL_ID
                                                               title:@"官网"]];
-    return [datas copy];
+    NJSettingSectionViewModel *sectionVM = [[NJSettingSectionViewModel alloc] init];
+    sectionVM.cellViewModels = [datas copy];
+    return sectionVM;
 }
 
 /// 默认播放速度
