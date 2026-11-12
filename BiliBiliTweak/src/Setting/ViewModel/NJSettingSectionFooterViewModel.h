@@ -11,6 +11,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface NJSettingSectionFooterViewModel : NSObject
 
+/// 高度
+@property (nonatomic, assign) CGFloat height;
+
 @end
 
 NS_ASSUME_NONNULL_END

@@ -17,6 +17,8 @@
 #define NJ_ARROW_CELL_ID @"nj_arrowCellId"
 // 分割线分组头部视图
 #define NJ_SEPARATOR_HEADER_ID @"nj_separatorHeaderView"
+// 分割线分组尾部视图
+#define NJ_SEPARATOR_FOOTER_ID @"nj_separatorFooterView"
 
 // bizId
 // 总开关

@@ -15,6 +15,13 @@
 #import "NJInlineSettingModel.h"
 #import "NJSettingSectionViewModel.h"
 
+/// 没有标题的分组头部高度
+#define NJ_SECTION_HEADER_NO_TITLE_HEIGHT 12
+/// 有标题的分组头部高度
+#define NJ_SECTION_HEADER_TITLE_HEIGHT 27
+/// 分组尾部高度
+#define NJ_SECTION_FOOTER_HEIGHT 4
+
 @implementation NJSettingInjectDataProvider
 
 
@@ -29,39 +36,66 @@
 
 /// 总开关
 - (NJSettingSectionViewModel *)mainSwitchSection {
+    NJSettingSectionHeaderViewModel *headerVM = [[NJSettingSectionHeaderViewModel alloc] init];
+    headerVM.title = @"";
+    headerVM.hideTitle = YES;
+    headerVM.height = NJ_SECTION_HEADER_NO_TITLE_HEIGHT;
+    
     NSMutableArray *datas = [NSMutableArray array];
     [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_MASTER_SWITCH_BIZ_ID
                                                            cellId:NJ_SWITCH_CELL_ID
                                                             title:@"总开关"
                                                                   on:NJ_MASTER_SWITCH_VALUE
                                                              saveKey:NJ_MASTER_SWITCH_KEY]];
+    
+    NJSettingSectionFooterViewModel *footerVM = [[NJSettingSectionFooterViewModel alloc] init];
+    footerVM.height = NJ_SECTION_FOOTER_HEIGHT;
+    
     NJSettingSectionViewModel *sectionVM = [[NJSettingSectionViewModel alloc] init];
+    sectionVM.headerViewModel = headerVM;
     sectionVM.cellViewModels = [datas copy];
+    sectionVM.footerViewModel = footerVM;
     return sectionVM;
 }
 
 /// 底部栏
 - (NJSettingSectionViewModel *)bottomBarSection {
+    NJSettingSectionHeaderViewModel *headerVM = [[NJSettingSectionHeaderViewModel alloc] init];
+    headerVM.title = @"底部栏";
+    headerVM.hideTitle = NO;
+    headerVM.height = NJ_SECTION_HEADER_TITLE_HEIGHT;
+    
     NSMutableArray *datas = [NSMutableArray array];
     [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_DYNAMIC_BIZ_ID
                                                            cellId:NJ_SWITCH_CELL_ID
-                                                            title:@"底部栏-关注"
+                                                            title:@"关注"
                                                                   on:NJ_DYNAMIC_VALUE saveKey:NJ_DYNAMIC_KEY]];
     [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_PUBLISH_BIZ_ID
                                                            cellId:NJ_SWITCH_CELL_ID
-                                                            title:@"底部栏-发布(+)"
+                                                            title:@"发布(+)"
                                                                   on:NJ_PUBLISH_VALUE saveKey:NJ_PUBLISH_KEY]];
     [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_MALL_BIZ_ID
                                                            cellId:NJ_SWITCH_CELL_ID
-                                                            title:@"底部栏-会员购"
+                                                            title:@"会员购"
                                                                   on:NJ_MALL_VALUE saveKey:NJ_MALL_KEY]];
+    
+    NJSettingSectionFooterViewModel *footerVM = [[NJSettingSectionFooterViewModel alloc] init];
+    footerVM.height = NJ_SECTION_FOOTER_HEIGHT;
+    
     NJSettingSectionViewModel *sectionVM = [[NJSettingSectionViewModel alloc] init];
+    sectionVM.headerViewModel = headerVM;
     sectionVM.cellViewModels = [datas copy];
+    sectionVM.footerViewModel = footerVM;
     return sectionVM;
 }
 
 /// 其他
 - (NJSettingSectionViewModel *)otherSection {
+    NJSettingSectionHeaderViewModel *headerVM = [[NJSettingSectionHeaderViewModel alloc] init];
+    headerVM.title = @"其他";
+    headerVM.hideTitle = NO;
+    headerVM.height = NJ_SECTION_HEADER_TITLE_HEIGHT;
+    
     NSMutableArray *datas = [NSMutableArray array];
     [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_UNUSED_SERVICE_BIZ_ID
                                                            cellId:NJ_SWITCH_CELL_ID
@@ -89,8 +123,14 @@
     [datas addObject:[[NJSettingSkullViewModel alloc] initWithBizId:NJ_OFFICIAL_WEBSITE_BIZ_ID
                                                              cellId:NJ_COMMON_CELL_ID
                                                               title:@"官网"]];
+    
+    NJSettingSectionFooterViewModel *footerVM = [[NJSettingSectionFooterViewModel alloc] init];
+    footerVM.height = CGFLOAT_MIN;
+    
     NJSettingSectionViewModel *sectionVM = [[NJSettingSectionViewModel alloc] init];
+    sectionVM.headerViewModel = headerVM;
     sectionVM.cellViewModels = [datas copy];
+    sectionVM.footerViewModel = footerVM;
     return sectionVM;
 }
 

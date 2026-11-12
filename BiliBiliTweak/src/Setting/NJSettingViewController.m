@@ -15,6 +15,7 @@
 #import "NJSettingArrowTableViewCell.h"
 #import "NJSettingSeparatorHeaderView.h"
 #import "NJSettingSectionViewModel.h"
+#import "NJSettingSeparatorFooterView.h"
 
 @interface NJSettingViewController () <
     UITableViewDelegate,
@@ -118,14 +119,32 @@
 }
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
-    UIView *headerView = [tableView dequeueReusableHeaderFooterViewWithIdentifier:NJ_SEPARATOR_HEADER_ID];
+    NJSettingSectionViewModel *setionVM = self.settingDatas[section];
+    NJSettingSectionHeaderViewModel *headerVM = setionVM.headerViewModel;
+    NJSettingSeparatorHeaderView *headerView = [tableView dequeueReusableHeaderFooterViewWithIdentifier:NJ_SEPARATOR_HEADER_ID];
+    [headerView bindViewModel:headerVM];
     return headerView;
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
-    return 14;
+    NJSettingSectionViewModel *setionVM = self.settingDatas[section];
+    NJSettingSectionHeaderViewModel *headerVM = setionVM.headerViewModel;
+    return headerVM.height;
 }
 
+- (UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section {
+    NJSettingSectionViewModel *setionVM = self.settingDatas[section];
+    NJSettingSectionFooterViewModel *footerVM = setionVM.footerViewModel;
+    NJSettingSeparatorFooterView *footerView = [tableView dequeueReusableHeaderFooterViewWithIdentifier:NJ_SEPARATOR_FOOTER_ID];
+    [footerView bindViewModel:footerVM];
+    return footerView;
+}
+
+- (CGFloat)tableView:(UITableView *)tableView heightForFooterInSection:(NSInteger)section {
+    NJSettingSectionViewModel *setionVM = self.settingDatas[section];
+    NJSettingSectionFooterViewModel *footerVM = setionVM.footerViewModel;
+    return footerVM.height;
+}
 
 #pragma mark - Private
 // 设置数据
@@ -142,6 +161,9 @@
     
     // register Header
     [tableView registerClass:[NJSettingSeparatorHeaderView class] forHeaderFooterViewReuseIdentifier:NJ_SEPARATOR_HEADER_ID];
+
+    // register Footer
+    [tableView registerClass:[NJSettingSeparatorFooterView class] forHeaderFooterViewReuseIdentifier:NJ_SEPARATOR_FOOTER_ID];
 }
 
 // 屏幕旋转
