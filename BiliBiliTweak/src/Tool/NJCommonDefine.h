@@ -87,6 +87,24 @@ NS_ASSUME_NONNULL_BEGIN
 #define NJ_VERTICAL_SCREEN_MODE_VALUE ([NJ_SETTING_CACHE containsObjectForKey:NJ_VERTICAL_SCREEN_MODE_KEY] && \
 [(NSNumber *)[NJ_SETTING_CACHE objectForKey:NJ_VERTICAL_SCREEN_MODE_KEY] boolValue])
 
+/// 首页搜索框的关键字
+#define NJ_HOME_SEARCH_BAR_KEYWORD_KEY @"NJ_HOME_SEARCH_BAR_KEYWORD_KEY"
+/// 首页搜索框的关键字的值
+#define NJ_HOME_SEARCH_BAR_KEYWORD_VALUE ([NJ_SETTING_CACHE containsObjectForKey:NJ_HOME_SEARCH_BAR_KEYWORD_KEY] && \
+[(NSNumber *)[NJ_SETTING_CACHE objectForKey:NJ_HOME_SEARCH_BAR_KEYWORD_KEY] boolValue])
+
+/// 搜索结果-搜索发现
+#define NJ_SEARCH_RESULT_RECOMMEND_KEY @"NJ_SEARCH_RESULT_RECOMMEND_KEY"
+/// 搜索结果-搜索发现的值
+#define NJ_SEARCH_RESULT_RECOMMEND_VALUE ([NJ_SETTING_CACHE containsObjectForKey:NJ_SEARCH_RESULT_RECOMMEND_KEY] && \
+[(NSNumber *)[NJ_SETTING_CACHE objectForKey:NJ_SEARCH_RESULT_RECOMMEND_KEY] boolValue])
+
+/// 搜索结果-bilibili热搜
+#define NJ_SEARCH_RESULT_TRENDING_KEY @"NJ_SEARCH_RESULT_TRENDING_KEY"
+/// 搜索结果-bilibili热搜的值
+#define NJ_SEARCH_RESULT_TRENDING_VALUE ([NJ_SETTING_CACHE containsObjectForKey:NJ_SEARCH_RESULT_TRENDING_KEY] && \
+[(NSNumber *)[NJ_SETTING_CACHE objectForKey:NJ_SEARCH_RESULT_TRENDING_KEY] boolValue])
+
 /// --------------------- 设置页面 ---------------------
 
 /// --------------------- 单例 ---------------------

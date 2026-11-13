@@ -47,5 +47,11 @@
 #define NJ_APP_VERSION_BIZ_ID @"appVersion"
 // 官网
 #define NJ_OFFICIAL_WEBSITE_BIZ_ID @"officialWebsite"
+// 首页搜索框的关键字
+#define NJ_HOME_SEARCH_BAR_KEYWORD_BIZ_ID @"homeSearchBarKeyword"
+// 搜索结果-搜索发现
+#define NJ_SEARCH_RESULT_RECOMMEND_BIZ_ID @"searchResultRecommend"
+// 搜索结果-bilibili热搜
+#define NJ_SEARCH_RESULT_TRENDING_BIZ_ID @"searchResultTrending"
 
 #endif /* NJSettingDefine_h */

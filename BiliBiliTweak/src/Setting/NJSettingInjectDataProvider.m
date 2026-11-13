@@ -30,6 +30,7 @@
     NSMutableArray *datas = [NSMutableArray array];
     [datas addObject:[self mainSwitchSection]];
     [datas addObject:[self bottomBarSection]];
+    [datas addObject:[self searchSection]];
     [datas addObject:[self otherSection]];
     return [datas copy];
 }
@@ -78,6 +79,37 @@
                                                            cellId:NJ_SWITCH_CELL_ID
                                                             title:@"会员购"
                                                                   on:NJ_MALL_VALUE saveKey:NJ_MALL_KEY]];
+    
+    NJSettingSectionFooterViewModel *footerVM = [[NJSettingSectionFooterViewModel alloc] init];
+    footerVM.height = NJ_SECTION_FOOTER_HEIGHT;
+    
+    NJSettingSectionViewModel *sectionVM = [[NJSettingSectionViewModel alloc] init];
+    sectionVM.headerViewModel = headerVM;
+    sectionVM.cellViewModels = [datas copy];
+    sectionVM.footerViewModel = footerVM;
+    return sectionVM;
+}
+
+/// 搜索
+- (NJSettingSectionViewModel *)searchSection {
+    NJSettingSectionHeaderViewModel *headerVM = [[NJSettingSectionHeaderViewModel alloc] init];
+    headerVM.title = @"搜索";
+    headerVM.hideTitle = NO;
+    headerVM.height = NJ_SECTION_HEADER_TITLE_HEIGHT;
+    
+    NSMutableArray *datas = [NSMutableArray array];
+    [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_HOME_SEARCH_BAR_KEYWORD_BIZ_ID
+                                                           cellId:NJ_SWITCH_CELL_ID
+                                                            title:@"搜索关键字"
+                                                                  on:NJ_HOME_SEARCH_BAR_KEYWORD_VALUE saveKey:NJ_HOME_SEARCH_BAR_KEYWORD_KEY]];
+    [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_SEARCH_RESULT_RECOMMEND_BIZ_ID
+                                                           cellId:NJ_SWITCH_CELL_ID
+                                                            title:@"搜索发现"
+                                                                  on:NJ_SEARCH_RESULT_RECOMMEND_VALUE saveKey:NJ_SEARCH_RESULT_RECOMMEND_KEY]];
+    [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_SEARCH_RESULT_TRENDING_BIZ_ID
+                                                           cellId:NJ_SWITCH_CELL_ID
+                                                            title:@"bilibili热搜"
+                                                                  on:NJ_SEARCH_RESULT_TRENDING_VALUE saveKey:NJ_SEARCH_RESULT_TRENDING_KEY]];
     
     NJSettingSectionFooterViewModel *footerVM = [[NJSettingSectionFooterViewModel alloc] init];
     footerVM.height = NJ_SECTION_FOOTER_HEIGHT;
