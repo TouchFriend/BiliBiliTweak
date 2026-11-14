@@ -30,6 +30,7 @@
     NSMutableArray *datas = [NSMutableArray array];
     [datas addObject:[self mainSwitchSection]];
     [datas addObject:[self bottomBarSection]];
+    [datas addObject:[self liveSection]];
     [datas addObject:[self searchSection]];
     [datas addObject:[self otherSection]];
     return [datas copy];
@@ -79,6 +80,29 @@
                                                            cellId:NJ_SWITCH_CELL_ID
                                                             title:@"会员购"
                                                                   on:NJ_MALL_VALUE saveKey:NJ_MALL_KEY]];
+    
+    NJSettingSectionFooterViewModel *footerVM = [[NJSettingSectionFooterViewModel alloc] init];
+    footerVM.height = NJ_SECTION_FOOTER_HEIGHT;
+    
+    NJSettingSectionViewModel *sectionVM = [[NJSettingSectionViewModel alloc] init];
+    sectionVM.headerViewModel = headerVM;
+    sectionVM.cellViewModels = [datas copy];
+    sectionVM.footerViewModel = footerVM;
+    return sectionVM;
+}
+
+/// 直播
+- (NJSettingSectionViewModel *)liveSection {
+    NJSettingSectionHeaderViewModel *headerVM = [[NJSettingSectionHeaderViewModel alloc] init];
+    headerVM.title = @"直播";
+    headerVM.hideTitle = NO;
+    headerVM.height = NJ_SECTION_HEADER_TITLE_HEIGHT;
+    
+    NSMutableArray *datas = [NSMutableArray array];
+    [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_LIVE_USER_COUNT_BIZ_ID
+                                                           cellId:NJ_SWITCH_CELL_ID
+                                                            title:@"直播间观看人数"
+                                                                  on:NJ_LIVE_USER_COUNT_VALUE saveKey:NJ_LIVE_USER_COUNT_KEY]];
     
     NJSettingSectionFooterViewModel *footerVM = [[NJSettingSectionFooterViewModel alloc] init];
     footerVM.height = NJ_SECTION_FOOTER_HEIGHT;

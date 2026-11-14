@@ -105,6 +105,12 @@ NS_ASSUME_NONNULL_BEGIN
 #define NJ_SEARCH_RESULT_TRENDING_VALUE ([NJ_SETTING_CACHE containsObjectForKey:NJ_SEARCH_RESULT_TRENDING_KEY] && \
 [(NSNumber *)[NJ_SETTING_CACHE objectForKey:NJ_SEARCH_RESULT_TRENDING_KEY] boolValue])
 
+/// 直播-直播间的观看人数
+#define NJ_LIVE_USER_COUNT_KEY @"NJ_LIVE_USER_COUNT_KEY"
+/// 直播-直播间的观看人数的值
+#define NJ_LIVE_USER_COUNT_VALUE ([NJ_SETTING_CACHE containsObjectForKey:NJ_LIVE_USER_COUNT_KEY] && \
+[(NSNumber *)[NJ_SETTING_CACHE objectForKey:NJ_LIVE_USER_COUNT_KEY] boolValue])
+
 /// --------------------- 设置页面 ---------------------
 
 /// --------------------- 单例 ---------------------

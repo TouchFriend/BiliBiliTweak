@@ -53,5 +53,7 @@
 #define NJ_SEARCH_RESULT_RECOMMEND_BIZ_ID @"searchResultRecommend"
 // 搜索结果-bilibili热搜
 #define NJ_SEARCH_RESULT_TRENDING_BIZ_ID @"searchResultTrending"
+/// 直播-直播间的观看人数
+#define NJ_LIVE_USER_COUNT_BIZ_ID @"liveUserCount"
 
 #endif /* NJSettingDefine_h */

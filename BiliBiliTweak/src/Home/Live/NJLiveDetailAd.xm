@@ -48,6 +48,10 @@
 %hook BBLivePoliticalFullScreenTopBar
 
 - (void)layoutSubviews {
+    if (NJ_LIVE_USER_COUNT_VALUE) {
+        %orig;
+        return;
+    }
     %orig;
     // 用户排名列表
     [self.userRankListEntryView removeFromSuperview];
@@ -55,7 +59,10 @@
 }
 
 - (void)_updateUserRankListEntryViewIfNeed {
-    
+    if (NJ_LIVE_USER_COUNT_VALUE) {
+        %orig;
+        return;
+    }
 }
 
 %end
@@ -63,7 +70,7 @@
 // 竖屏topBar
 @interface BBLiveVerticalTopBar : UIView
 
-// 用户排名列表
+// 用户排名列表（直播间的观看人数）
 @property (retain, nonatomic) UIView *userRankListEntryView;
 
 @end
@@ -71,6 +78,10 @@
 %hook BBLiveVerticalTopBar
 
 - (void)layoutSubviews {
+    if (NJ_LIVE_USER_COUNT_VALUE) {
+        %orig;
+        return;
+    }
     %orig;
     // 用户排名列表
     [self.userRankListEntryView removeFromSuperview];
@@ -78,7 +89,10 @@
 }
 
 - (void)_updateUserRankListEntryViewIfNeed {
-    
+    if (NJ_LIVE_USER_COUNT_VALUE) {
+        %orig;
+        return;
+    }
 }
 
 %end
