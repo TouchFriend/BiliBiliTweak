@@ -9,6 +9,9 @@
 %hook BBLiveRevenueCardsContentView
 
 - (id)initWithDataSource:(id)source viewModel:(id)model {
+    if (NJ_LIVE_REVENUE_CARD_VALUE) {
+        return %orig;
+    }
     return nil;
 }
 

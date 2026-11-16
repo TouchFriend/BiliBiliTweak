@@ -55,5 +55,7 @@
 #define NJ_SEARCH_RESULT_TRENDING_BIZ_ID @"searchResultTrending"
 /// 直播-直播间的观看人数
 #define NJ_LIVE_USER_COUNT_BIZ_ID @"liveUserCount"
+/// 直播-收入面板
+#define NJ_LIVE_REVENUE_CARD_BIZ_ID @"liveRevenueCard"
 
 #endif /* NJSettingDefine_h */

@@ -111,6 +111,12 @@ NS_ASSUME_NONNULL_BEGIN
 #define NJ_LIVE_USER_COUNT_VALUE ([NJ_SETTING_CACHE containsObjectForKey:NJ_LIVE_USER_COUNT_KEY] && \
 [(NSNumber *)[NJ_SETTING_CACHE objectForKey:NJ_LIVE_USER_COUNT_KEY] boolValue])
 
+/// 直播-收入面板
+#define NJ_LIVE_REVENUE_CARD_KEY @"NJ_LIVE_REVENUE_CARD_KEY"
+/// 直播-收入面板的值
+#define NJ_LIVE_REVENUE_CARD_VALUE ([NJ_SETTING_CACHE containsObjectForKey:NJ_LIVE_REVENUE_CARD_KEY] && \
+[(NSNumber *)[NJ_SETTING_CACHE objectForKey:NJ_LIVE_REVENUE_CARD_KEY] boolValue])
+
 /// --------------------- 设置页面 ---------------------
 
 /// --------------------- 单例 ---------------------

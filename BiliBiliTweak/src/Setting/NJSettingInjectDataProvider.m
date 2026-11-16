@@ -103,6 +103,10 @@
                                                            cellId:NJ_SWITCH_CELL_ID
                                                             title:@"直播间观看人数"
                                                                   on:NJ_LIVE_USER_COUNT_VALUE saveKey:NJ_LIVE_USER_COUNT_KEY]];
+    [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_LIVE_REVENUE_CARD_BIZ_ID
+                                                           cellId:NJ_SWITCH_CELL_ID
+                                                            title:@"收入面板（包含礼物、SC留言）"
+                                                                  on:NJ_LIVE_REVENUE_CARD_VALUE saveKey:NJ_LIVE_REVENUE_CARD_KEY]];
     
     NJSettingSectionFooterViewModel *footerVM = [[NJSettingSectionFooterViewModel alloc] init];
     footerVM.height = NJ_SECTION_FOOTER_HEIGHT;
