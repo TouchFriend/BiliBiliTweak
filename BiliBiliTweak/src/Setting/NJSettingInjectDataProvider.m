@@ -30,6 +30,7 @@
     NSMutableArray *datas = [NSMutableArray array];
     [datas addObject:[self mainSwitchSection]];
     [datas addObject:[self bottomBarSection]];
+    [datas addObject:[self tabSection]];
     [datas addObject:[self liveSection]];
     [datas addObject:[self searchSection]];
     [datas addObject:[self otherSection]];
@@ -80,6 +81,45 @@
                                                            cellId:NJ_SWITCH_CELL_ID
                                                             title:@"会员购"
                                                                   on:NJ_MALL_VALUE saveKey:NJ_MALL_KEY]];
+    
+    NJSettingSectionFooterViewModel *footerVM = [[NJSettingSectionFooterViewModel alloc] init];
+    footerVM.height = NJ_SECTION_FOOTER_HEIGHT;
+    
+    NJSettingSectionViewModel *sectionVM = [[NJSettingSectionViewModel alloc] init];
+    sectionVM.headerViewModel = headerVM;
+    sectionVM.cellViewModels = [datas copy];
+    sectionVM.footerViewModel = footerVM;
+    return sectionVM;
+}
+
+/// 标签
+- (NJSettingSectionViewModel *)tabSection {
+    NJSettingSectionHeaderViewModel *headerVM = [[NJSettingSectionHeaderViewModel alloc] init];
+    headerVM.title = @"标签";
+    headerVM.hideTitle = NO;
+    headerVM.height = NJ_SECTION_HEADER_TITLE_HEIGHT;
+    
+    NSMutableArray *datas = [NSMutableArray array];
+    [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_TAB_LIVE_BIZ_ID
+                                                           cellId:NJ_SWITCH_CELL_ID
+                                                            title:@"直播"
+                                                                  on:NJ_TAB_LIVE_VALUE saveKey:NJ_TAB_LIVE_KEY]];
+    [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_TAB_RCMD_BIZ_ID
+                                                           cellId:NJ_SWITCH_CELL_ID
+                                                            title:@"推荐"
+                                                                  on:NJ_TAB_RCMD_VALUE saveKey:NJ_TAB_RCMD_KEY]];
+    [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_TAB_HOT_BIZ_ID
+                                                           cellId:NJ_SWITCH_CELL_ID
+                                                            title:@"热门"
+                                                                  on:NJ_TAB_HOT_VALUE saveKey:NJ_TAB_HOT_KEY]];
+    [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_TAB_BANGUMI_BIZ_ID
+                                                           cellId:NJ_SWITCH_CELL_ID
+                                                            title:@"动画"
+                                                                  on:NJ_TAB_BANGUMI_VALUE saveKey:NJ_TAB_BANGUMI_KEY]];
+    [datas addObject:[[NJSettingSwitchViewModel alloc] initWithBizId:NJ_TAB_CINEMA_BIZ_ID
+                                                           cellId:NJ_SWITCH_CELL_ID
+                                                            title:@"影视"
+                                                                  on:NJ_TAB_CINEMA_VALUE saveKey:NJ_TAB_CINEMA_KEY]];
     
     NJSettingSectionFooterViewModel *footerVM = [[NJSettingSectionFooterViewModel alloc] init];
     footerVM.height = NJ_SECTION_FOOTER_HEIGHT;

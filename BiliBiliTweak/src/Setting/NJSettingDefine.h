@@ -57,5 +57,15 @@
 #define NJ_LIVE_USER_COUNT_BIZ_ID @"liveUserCount"
 /// 直播-收入面板
 #define NJ_LIVE_REVENUE_CARD_BIZ_ID @"liveRevenueCard"
+/// 标签-直播
+#define NJ_TAB_LIVE_BIZ_ID @"tabLive"
+/// 标签-推荐
+#define NJ_TAB_RCMD_BIZ_ID @"tabRcmd"
+/// 标签-热门
+#define NJ_TAB_HOT_BIZ_ID @"tabHot"
+/// 标签-动画
+#define NJ_TAB_BANGUMI_BIZ_ID @"tabBangumi"
+/// 标签-影视
+#define NJ_TAB_CINEMA_BIZ_ID @"tabCinema"
 
 #endif /* NJSettingDefine_h */

@@ -117,6 +117,36 @@ NS_ASSUME_NONNULL_BEGIN
 #define NJ_LIVE_REVENUE_CARD_VALUE ([NJ_SETTING_CACHE containsObjectForKey:NJ_LIVE_REVENUE_CARD_KEY] && \
 [(NSNumber *)[NJ_SETTING_CACHE objectForKey:NJ_LIVE_REVENUE_CARD_KEY] boolValue])
 
+/// 标签-直播
+#define NJ_TAB_LIVE_KEY @"NJ_TAB_LIVE_KEY"
+/// 标签-直播的值
+#define NJ_TAB_LIVE_VALUE (![NJ_SETTING_CACHE containsObjectForKey:NJ_TAB_LIVE_KEY] || \
+[(NSNumber *)[NJ_SETTING_CACHE objectForKey:NJ_TAB_LIVE_KEY] boolValue])
+
+/// 标签-推荐
+#define NJ_TAB_RCMD_KEY @"NJ_TAB_RCMD_KEY"
+/// 标签-推荐的值
+#define NJ_TAB_RCMD_VALUE (![NJ_SETTING_CACHE containsObjectForKey:NJ_TAB_RCMD_KEY] || \
+[(NSNumber *)[NJ_SETTING_CACHE objectForKey:NJ_TAB_RCMD_KEY] boolValue])
+
+/// 标签-热门
+#define NJ_TAB_HOT_KEY @"NJ_TAB_HOT_KEY"
+/// 标签-热门的值
+#define NJ_TAB_HOT_VALUE (![NJ_SETTING_CACHE containsObjectForKey:NJ_TAB_HOT_KEY] || \
+[(NSNumber *)[NJ_SETTING_CACHE objectForKey:NJ_TAB_HOT_KEY] boolValue])
+
+/// 标签-动画
+#define NJ_TAB_BANGUMI_KEY @"NJ_TAB_BANGUMI_KEY"
+/// 标签-动画的值
+#define NJ_TAB_BANGUMI_VALUE (![NJ_SETTING_CACHE containsObjectForKey:NJ_TAB_BANGUMI_KEY] || \
+[(NSNumber *)[NJ_SETTING_CACHE objectForKey:NJ_TAB_BANGUMI_KEY] boolValue])
+
+/// 标签-影视
+#define NJ_TAB_CINEMA_KEY @"NJ_TAB_CINEMA_KEY"
+/// 标签-影视的值
+#define NJ_TAB_CINEMA_VALUE (![NJ_SETTING_CACHE containsObjectForKey:NJ_TAB_CINEMA_KEY] || \
+[(NSNumber *)[NJ_SETTING_CACHE objectForKey:NJ_TAB_CINEMA_KEY] boolValue])
+
 /// --------------------- 设置页面 ---------------------
 
 /// --------------------- 单例 ---------------------
