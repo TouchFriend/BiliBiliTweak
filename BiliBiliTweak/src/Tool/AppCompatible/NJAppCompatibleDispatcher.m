@@ -10,6 +10,7 @@
 #import "NJPluginInfo.h"
 #import "NJAppCompatible_8_41_0_Handler.h"
 #import "NJAppCompatible_8_76_0_Handler.h"
+#import "NJAppCompatible_8_89_0_Handler.h"
 
 @interface NJAppCompatibleDispatcher ()
 
@@ -84,6 +85,7 @@
     if (!_itemClasses) {
         _itemClasses = @[[NJAppCompatible_8_41_0_Handler class],        // 8.41.0
                          [NJAppCompatible_8_76_0_Handler class],        // 8.76.0
+                         [NJAppCompatible_8_89_0_Handler class],        // 8.89.0
         ];
     }
     return _itemClasses;

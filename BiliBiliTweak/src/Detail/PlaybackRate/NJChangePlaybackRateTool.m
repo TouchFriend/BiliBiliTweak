@@ -127,7 +127,9 @@ static const double NJChangePlaybackRateFlag = 3.0;
 /// 兼容的系统版本
 /// @return 返回兼容的系统版本
 + (NSArray<NSString *> *)compatibleSystemVersions {
-    return @[NJ_APP_VERSION_8_41_0, NJ_APP_VERSION_8_76_0];
+    return @[NJ_APP_VERSION_8_41_0,
+             NJ_APP_VERSION_8_76_0,
+             NJ_APP_VERSION_8_89_0];
 }
 
 /// 是否兼容当前系统版本
