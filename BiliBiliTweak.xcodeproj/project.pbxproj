@@ -11,6 +11,7 @@
 		BF09AC312E4CB55200160C03 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = BF09AC2C2E4CB39B00160C03 /* libz.tbd */; };
 		BF09AC322E4CB55C00160C03 /* libiconv.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = BF09ABB92E4CA33C00160C03 /* libiconv.tbd */; };
 		BF09AC332E4CB56B00160C03 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BF09ABB72E4CA1E600160C03 /* Security.framework */; };
+		BF17203230BFA84F00DC9AFF /* ReflectionMirror in Frameworks */ = {isa = PBXBuildFile; productRef = BF17203130BFA84F00DC9AFF /* ReflectionMirror */; };
 		BF2FD6F32DF0846E00883B76 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BF2FD6F22DF0846E00883B76 /* UIKit.framework */; };
 		BF2FD6F52DF0846E00883B76 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BF2FD6F42DF0846E00883B76 /* Foundation.framework */; };
 		BF2FD6F72DF0846E00883B76 /* CydiaSubstrate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BF2FD6F62DF0846E00883B76 /* CydiaSubstrate.framework */; };
@@ -55,6 +56,7 @@
 				src/Setting/NJHD2Setting.xm,
 				src/Setting/NJSetting.xm,
 				src/Tool/NJDebug.xm,
+				src/Tweak/TweakEntry.xm,
 			);
 			target = BF2FD6EE2DF0846E00883B76 /* BiliBiliTweak */;
 		};
@@ -84,6 +86,7 @@
 				src/Setting/NJHD2Setting.xm = sourcecode.cpp.objcpp;
 				src/Setting/NJSetting.xm = sourcecode.cpp.objcpp;
 				src/Tool/NJDebug.xm = sourcecode.cpp.objcpp;
+				src/Tweak/TweakEntry.xm = sourcecode.cpp.objcpp;
 			};
 			path = BiliBiliTweak;
 			sourceTree = "<group>";
@@ -100,6 +103,7 @@
 				BF09AC322E4CB55C00160C03 /* libiconv.tbd in Frameworks */,
 				BF09AC312E4CB55200160C03 /* libz.tbd in Frameworks */,
 				BF2FD6F32DF0846E00883B76 /* UIKit.framework in Frameworks */,
+				BF17203230BFA84F00DC9AFF /* ReflectionMirror in Frameworks */,
 				BF2FD6F52DF0846E00883B76 /* Foundation.framework in Frameworks */,
 				BF09ABB62E4CA1A400160C03 /* QuartzCore.framework in Frameworks */,
 				BF2FD6F72DF0846E00883B76 /* CydiaSubstrate.framework in Frameworks */,
@@ -177,6 +181,7 @@
 			);
 			name = BiliBiliTweak;
 			packageProductDependencies = (
+				BF17203130BFA84F00DC9AFF /* ReflectionMirror */,
 			);
 			productName = BiliBiliTweak;
 			productReference = BF2FD6EF2DF0846E00883B76 /* BiliBiliTweak.dylib */;
@@ -206,6 +211,9 @@
 			);
 			mainGroup = BF2FD6E42DF0846E00883B76;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				BF17203030BFA84F00DC9AFF /* XCRemoteSwiftPackageReference "swift-reflection-mirror" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BF2FD6F02DF0846E00883B76 /* Products */;
 			projectDirPath = "";
@@ -311,7 +319,7 @@
 				OTHER_LDFLAGS = "$(inherited)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "BiliBiliTweak/src/Tool/BiliBiliTweak-Bridging-Header.h";
-				SWIFT_VERSION = 6.0;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -364,7 +372,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "BiliBiliTweak/src/Tool/BiliBiliTweak-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 6.0;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -449,6 +457,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		BF17203030BFA84F00DC9AFF /* XCRemoteSwiftPackageReference "swift-reflection-mirror" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/philipturner/swift-reflection-mirror";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BF17203130BFA84F00DC9AFF /* ReflectionMirror */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BF17203030BFA84F00DC9AFF /* XCRemoteSwiftPackageReference "swift-reflection-mirror" */;
+			productName = ReflectionMirror;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = BF2FD6E52DF0846E00883B76 /* Project object */;
 }

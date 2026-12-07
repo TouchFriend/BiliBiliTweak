@@ -1,0 +1,15 @@
+{
+  "originHash" : "ff6f440ec44f87a360fdf30089f14fdc53070b5b12a1544ed4bb7dcbbcc143a9",
+  "pins" : [
+    {
+      "identity" : "swift-reflection-mirror",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/philipturner/swift-reflection-mirror",
+      "state" : {
+        "branch" : "main",
+        "revision" : "a8f66fda2e8713955323483365fe711a56b91974"
+      }
+    }
+  ],
+  "version" : 3
+}
