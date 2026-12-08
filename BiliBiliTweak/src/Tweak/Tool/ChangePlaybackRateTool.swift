@@ -7,9 +7,11 @@
 
 import Foundation
 
+/// 已经更改播放速度标志，看是否有三倍速
 private let changePlaybackRateFlag: Double = 3.0
 
-final class ChangePlaybackRateTool {
+@objc(NJChangePlaybackRateTool)
+final class ChangePlaybackRateTool: NSObject {
 
     // MARK: - Properties
 
@@ -18,7 +20,7 @@ final class ChangePlaybackRateTool {
 
     // MARK: - Life Cycle
 
-    init() {
+    override init() {
         self.playbackRates = Self.newPlaybackRates()
     }
 
@@ -40,7 +42,7 @@ final class ChangePlaybackRateTool {
     
     /// 获取原始播放速度
     /// - Returns: 原始播放速度
-    static func origPlaybackRates() -> [String] {
+    @objc static func origPlaybackRates() -> [String] {
         [
             "0.5",
             "0.75",
@@ -76,12 +78,12 @@ final class ChangePlaybackRateTool {
     }
 
     /// 兼容的系统版本
-    static func compatibleSystemVersions() -> [String] {
+    @objc static func compatibleSystemVersions() -> [String] {
         HookVersion.allCases.map({ $0.rawValue })
     }
 
     /// 是否兼容当前系统版本
-    static func compatibleCurrentSystemVersion() -> Bool {
+    @objc static func compatibleCurrentSystemVersion() -> Bool {
         let appVersion = appVersion()
 
         return compatibleSystemVersions().contains(appVersion)

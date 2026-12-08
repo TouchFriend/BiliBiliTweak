@@ -4,12 +4,12 @@
 #import <CydiaSubstrate/CydiaSubstrate.h>
 #import <dlfcn.h>
 #import "BBPlayerPlayerRateModel.h"
-#import "NJChangePlaybackRateTool.h"
 #import "NJCommonDefine.h"
 #import "BBPlayerObject.h"
 #import "NJPluginInfo.h"
 #import "BBPlayerObject.h"
 #import <objc/message.h>
+#import "BiliBiliTweak-Swift.h"
 
 %group App
 

@@ -5,12 +5,12 @@
 #import <CydiaSubstrate/CydiaSubstrate.h>
 #import <dlfcn.h>
 #import "BBPlayerPlayerRateModel.h"
-#import "NJChangePlaybackRateTool.h"
 #import "NJCommonDefine.h"
 #import "BBPlayerObject.h"
 #import "NJPluginInfo.h"
 #import "BBPlayerObject.h"
 #import <objc/message.h>
+#import "BiliBiliTweak-Swift.h"
 
 
 #include <substrate.h>
@@ -35,7 +35,7 @@
 
 __asm__(".linker_option \"-framework\", \"CydiaSubstrate\"");
 
-@class BBPlayerPlayerRateModel; @class IJKFFMoviePlayerControllerFFPlay; @class BBPlayerPlaySettingWidgetV2; 
+@class IJKFFMoviePlayerControllerFFPlay; @class BBPlayerPlayerRateModel; @class BBPlayerPlaySettingWidgetV2; 
 
 
 #line 14 "/Users/touchworld/Documents/iOSDisassembler/hook/bilibili/BiliBiliTweak/BiliBiliTweak/src/Detail/PlaybackRate/NJPlaybackRate.xm"
