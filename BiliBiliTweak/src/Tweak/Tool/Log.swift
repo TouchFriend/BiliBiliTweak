@@ -8,7 +8,7 @@
 import Foundation
 import OSLog
 
-private let category = "cxzcxz"
+private let category = nj_logPrefix
 
 @available(iOS 14.0, *)
 private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Unknown",
