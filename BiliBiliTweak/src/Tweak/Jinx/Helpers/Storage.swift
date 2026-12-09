@@ -68,9 +68,9 @@ struct Storage {
         }
     }
 
-    private static var origsOpaque: [Int: OpaquePointer?] = [:]
-    private static var origsRaw: [Int: UnsafeMutableRawPointer?] = [:]
-    private static var symbols: [String: Any] = [:]
-    private static var uuids: [ObjectIdentifier: Int] = [:]
-    private static let lock = UnfairLock()
+    nonisolated(unsafe) private static var origsOpaque: [Int: OpaquePointer?] = [:]
+    nonisolated(unsafe) private static var origsRaw: [Int: UnsafeMutableRawPointer?] = [:]
+    nonisolated(unsafe) private static var symbols: [String: Any] = [:]
+    nonisolated(unsafe) private static var uuids: [ObjectIdentifier: Int] = [:]
+    nonisolated(unsafe) private static let lock = UnfairLock()
 }

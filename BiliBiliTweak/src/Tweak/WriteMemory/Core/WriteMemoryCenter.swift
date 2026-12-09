@@ -8,7 +8,7 @@
 import Foundation
 
 /// hook中心
-public final class WriteMemoryCenter {
+public final class WriteMemoryCenter: @unchecked Sendable {
     
     public static let shared = WriteMemoryCenter()
     

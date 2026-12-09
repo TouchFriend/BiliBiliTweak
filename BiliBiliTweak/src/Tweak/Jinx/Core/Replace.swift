@@ -45,7 +45,7 @@ struct Replace {
         return orig != nil
     }
 
-    private static let lock = UnfairLock()
+    nonisolated(unsafe) private static let lock = UnfairLock()
 
     private static func classMethod(
         _ cls: AnyClass,

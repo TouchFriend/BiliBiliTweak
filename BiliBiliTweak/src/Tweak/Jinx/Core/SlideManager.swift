@@ -9,7 +9,7 @@ import Foundation
 import MachO
 
 /// ASLR管理者
-public final class SlideManager {
+public final class SlideManager: @unchecked Sendable {
     
     public static let shared = SlideManager()
     

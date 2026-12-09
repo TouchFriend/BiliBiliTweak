@@ -8,7 +8,7 @@
 import Foundation
 
 /// hook中心
-public final class HookCenter {
+public final class HookCenter: @unchecked Sendable {
     
     public static let shared = HookCenter()
     
