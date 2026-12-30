@@ -35,7 +35,7 @@
 
 __asm__(".linker_option \"-framework\", \"CydiaSubstrate\"");
 
-@class IJKFFMoviePlayerControllerFFPlay; @class BBPlayerPlayerRateModel; @class BBPlayerPlaySettingWidgetV2; 
+@class IJKFFMoviePlayerControllerFFPlay; @class BBPlayerPlaySettingWidgetV2; @class BBPlayerPlayerRateModel; 
 
 
 #line 14 "/Users/touchworld/Documents/iOSDisassembler/hook/bilibili/BiliBiliTweak/BiliBiliTweak/src/Detail/PlaybackRate/NJPlaybackRate.xm"

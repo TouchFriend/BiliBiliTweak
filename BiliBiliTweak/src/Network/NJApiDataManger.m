@@ -20,6 +20,8 @@
 #import "NJMineDataItem.h"
 #import "NJStoryDataItem.h"
 #import "NJSkinDataItem.h"
+#import "NJCommonDefine.h"
+#import "NJLiveSecondGetListV2DataItem.h"
 
 @interface NJApiDataManger ()
 
@@ -81,6 +83,35 @@
 - (NSData *)handleWithData:(NSData *)data
                   response:(NSURLResponse *)response
                      error:(NSError *)error {
+    /*
+    if (data) {
+        NSString *urlStr = response.URL.nj_fullPath;
+        NSError *error = nil;
+
+        id jsonObject = [NSJSONSerialization JSONObjectWithData:data
+                                                        options:NSJSONReadingMutableContainers
+                                                          error:&error];
+
+        if (!error) {
+            NSData *jsonData = [NSJSONSerialization dataWithJSONObject:jsonObject
+                                                               options:NSJSONWritingPrettyPrinted
+                                                                 error:&error];
+
+            if (!error) {
+                NSString *jsonString = [[NSString alloc] initWithData:jsonData
+                                                             encoding:NSUTF8StringEncoding];
+
+                if (!error) {
+                    NSLog(@"%@:url:%@ \n%@", nj_logPrefix, urlStr, jsonString);
+                }
+            }
+        }
+
+        if (error) {
+            NSLog(@"%@:url:%@ error:%@", nj_logPrefix, urlStr, error);
+        }
+    }
+     */
     if (error) {
         return data;
     }
@@ -106,6 +137,7 @@
         _itemClasses = @[[NJRcmdCardDataItem class],            // 首页-推荐
                          [NJLiveIndexFeedDataItem class],       // 首页-直播-索引
                          [NJLiveSecondGetListDataItem class],   // 首页-直播-具体板块数据
+                         [NJLiveSecondGetListV2DataItem class], // 首页-直播-具体板块数据V2
                          [NJAnimeChannelDataItem class],        // 首页-动画
                          [NJSearchSquareDataItem class],        // 搜索广场
                          [NJTabDataItem class],                 // 首页的版块
